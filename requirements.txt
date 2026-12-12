@@ -1,0 +1,10 @@
+numpy
+pandas
+matplotlib
+joblib
+requests
+jupyter
+scikit-learn==1.6.1
+xgboost==3.4.1
+lightgbm
+optuna==5.1.0

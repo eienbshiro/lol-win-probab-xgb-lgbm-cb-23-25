@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+# never commit player IDs or keys
+*puuid*.csv
+final_dataset*.csv
