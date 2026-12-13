@@ -28,12 +28,13 @@ Test set: the newest 8,743 games. Calibrated models:
 | Always the training win rate | 0.500 | 49.55% | 0.696 | 0.251 |
 | XGBoost | 0.822 | 74.02% | 0.516 | 0.173 |
 | LightGBM | 0.822 | 74.22% | 0.516 | 0.173 |
+| CatBoost | 0.820 | 74.17% | 0.518 | 0.1735 |
 
-XGBoost and LightGBM perform about the same. CatBoost is being retrained, and its notebook and results will be added.
+All three models perform about the same: ROC AUC is within 0.002 and accuracy within 0.2 points, so the choice between them matters little. CatBoost (depth 4, 784 trees, best of 100 Optuna trials) is slightly behind on ROC AUC and log loss.
 
 ## Run it
 
-**Google Colab:** open `lol_xgb_wp_ref.ipynb` or `lol_lgbm_wp_ref.ipynb`, run all cells, and upload `final_merged_sorted_dataset.csv.gz` when asked. A full tuning run takes hours; lower `N_TRIALS` for a quick try.
+**Google Colab:** open `lol_xgb_wp_ref.ipynb`, `lol_lgbm_wp_ref.ipynb` or `lol_cb_wp_ref.ipynb`, run all cells, and upload `final_merged_sorted_dataset.csv.gz` when asked. A full tuning run takes hours; lower `N_TRIALS` for a quick try.
 
 **Locally:** `pip install -r requirements.txt`, then open either notebook with Jupyter.
 
@@ -41,8 +42,8 @@ XGBoost and LightGBM perform about the same. CatBoost is being retrained, and it
 
 | File | Contents |
 |---|---|
-| `lol_xgb_wp_ref.ipynb`, `lol_lgbm_wp_ref.ipynb` | Training, evaluation and sample predictions |
-| `xgb_winprob.json`, `lightgbm_winprob.txt` | Trained models |
+| `lol_xgb_wp_ref.ipynb`, `lol_lgbm_wp_ref.ipynb`, `lol_cb_wp_ref.ipynb` | Training, evaluation and sample predictions |
+| `xgb_winprob.json`, `lightgbm_winprob.txt`, `catboost_winprob.cbm` | Trained models |
 | `*_preprocessing.joblib` | Categories, threshold and calibrator for each model |
 | `final_merged_sorted_dataset.csv.gz` | Dataset |
 | `data_collection/` | Notebooks that built the dataset (needs your own Riot API key) |
